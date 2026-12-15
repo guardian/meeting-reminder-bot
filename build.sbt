@@ -22,7 +22,7 @@ lazy val cdk = (project in file("cdk"))
     libraryDependencies ++= Seq(
       "software.amazon.awscdk" % "aws-cdk-lib" % "2.191.0",
       scalatest,
-    )
+    ),
   )
   .settings(scalafmtSettings)
 
@@ -30,7 +30,7 @@ lazy val lambda = (project in file("lambda"))
   .settings(
     name := "lambda",
     libraryDependencies ++= Seq(
-      "com.google.api-client" % "google-api-client" % "2.7.2",
+      "com.google.api-client" % "google-api-client" % "2.9.3",
       "com.google.oauth-client" % "google-oauth-client-jetty" % "1.39.0",
       "com.google.apis" % "google-api-services-calendar" % "v3-rev20250404-2.0.0",
       "com.gu" %% "simple-configuration-ssm" % "15.0.0",
@@ -41,7 +41,7 @@ lazy val lambda = (project in file("lambda"))
     ) ++ Seq(
       "io.circe" %% "circe-core",
       "io.circe" %% "circe-generic",
-      "io.circe" %% "circe-parser"
+      "io.circe" %% "circe-parser",
     ).map(_ % circeVersion),
     assembly / assemblyJarName := "meeting-reminder-bot.jar",
     assembly / assemblyMergeStrategy := {
@@ -64,6 +64,6 @@ lazy val lambda = (project in file("lambda"))
       case x =>
         val oldStrategy = (assembly / assemblyMergeStrategy).value
         oldStrategy(x)
-    }
+    },
   )
   .settings(scalafmtSettings)
