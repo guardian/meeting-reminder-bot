@@ -9,7 +9,7 @@ lazy val scalafmtSettings = Seq(
   (Test / testQuick) := ((Test / testQuick) dependsOn (Test / scalafmtCheckAll)).evaluated,
 )
 
-val circeVersion = "0.14.10"
+val circeVersion = "0.14.17"
 val scalatest = "org.scalatest" %% "scalatest" % "3.2.19" % "test"
 
 lazy val root = (project in file("."))
@@ -22,7 +22,7 @@ lazy val cdk = (project in file("cdk"))
     libraryDependencies ++= Seq(
       "software.amazon.awscdk" % "aws-cdk-lib" % "2.191.0",
       scalatest,
-    )
+    ),
   )
   .settings(scalafmtSettings)
 
@@ -41,7 +41,7 @@ lazy val lambda = (project in file("lambda"))
     ) ++ Seq(
       "io.circe" %% "circe-core",
       "io.circe" %% "circe-generic",
-      "io.circe" %% "circe-parser"
+      "io.circe" %% "circe-parser",
     ).map(_ % circeVersion),
     assembly / assemblyJarName := "meeting-reminder-bot.jar",
     assembly / assemblyMergeStrategy := {
@@ -64,6 +64,6 @@ lazy val lambda = (project in file("lambda"))
       case x =>
         val oldStrategy = (assembly / assemblyMergeStrategy).value
         oldStrategy(x)
-    }
+    },
   )
   .settings(scalafmtSettings)
